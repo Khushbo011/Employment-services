@@ -1,0 +1,56 @@
+package org.codingwallah.emproject.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.codingwallah.emproject.model.Employee;
+import org.codingwallah.emproject.services.EmployeeSerivce;
+import org.codingwallah.emproject.services.EmployeeSerivceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@CrossOrigin("http://localhost:3000/")
+public class EmpController {
+    // List<Employee> employees = new ArrayList<>();
+    // EmployeeSerivce employeeSerivce= new EmployeeSerivceImpl();
+
+    @Autowired
+    EmployeeSerivce employeeSerivce;
+
+    @GetMapping("employees")
+    public List<Employee> getAllEmployees() {
+        return employeeSerivce.readEmployees();
+    }
+
+    @GetMapping("employees/{id}")
+    public Employee getEmployeeById(@PathVariable Long id) {
+        System.out.println("Yes me a raha hu ");
+        return employeeSerivce.readEmployee(id);
+    }
+
+    @PostMapping("employees")
+    public String createEmployee(@RequestBody Employee employee) {
+        return employeeSerivce.createEmployee(employee);
+    }
+
+    @DeleteMapping("employees/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        if (employeeSerivce.deleteEmployee(id))
+            return "Delete Succesfully";
+        return "Not found";
+    }
+
+    @PutMapping("employees/{id}")
+    public String putMethodName(@PathVariable Long id, @RequestBody Employee employee) {
+        return employeeSerivce.updateEmployee(id, employee);
+    }
+
+}
